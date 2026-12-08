@@ -99,7 +99,7 @@ jobs:
         python-version: ${{ matrix.python-version }}
 
     - name: Setup LXD
-      uses: canonical/setup-lxd@25c036d6aa7fd68c4d980887ad2c0fb122234cd0
+      uses: canonical/setup-lxd@3eac370ae0706c5cf49daef0f892c58a34c7da57
       with:
         channel: ${{ matrix.track }}
 
