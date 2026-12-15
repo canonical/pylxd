@@ -44,9 +44,12 @@ class Certificate(model.Model):
     def all(cls, client: Client) -> list[Certificate]:
         """Get all certificates."""
         response = client.api.certificates.get()
+        urls = response.json()["metadata"]
+        if urls is None:
+            return []
 
         certs = []
-        for cert in response.json()["metadata"]:
+        for cert in urls:
             fingerprint = cert.split("/")[-1]
             certs.append(cls(client, fingerprint=fingerprint))
         return certs

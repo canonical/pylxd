@@ -34,6 +34,18 @@ class TestCertificate(testing.PyLXDTestCase):
 
         self.assertIn("an-certificate", [c.fingerprint for c in certs])
 
+    def test_all_null_metadata(self):
+        """LXD can return null when no certificates are visible."""
+        self.add_rule(
+            {
+                "method": "GET",
+                "url": r"^http://pylxd.test/1.0/certificates$",
+                "text": json.dumps({"type": "sync", "metadata": None}),
+            }
+        )
+
+        self.assertEqual([], self.client.certificates.all())
+
     def test_create(self):
         """A certificate is created."""
         with open(
